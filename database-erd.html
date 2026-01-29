@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FASSET Career Portal - Database ERD</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+      @page {
+        size: A3 landscape;
+        margin: 20mm;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      }
+
+      .container {
+        max-width: 1800px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #163683;
+        text-align: center;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        border-bottom: 3px solid #163683;
+        padding-bottom: 15px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        font-size: 1.2em;
+        margin-bottom: 30px;
+      }
+
+      .info-box {
+        background: #f8f9fa;
+        border-left: 4px solid #163683;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 5px;
+      }
+
+      .info-box h3 {
+        margin-top: 0;
+        color: #163683;
+      }
+
+      .mermaid {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 30px 0;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-card h4 {
+        margin: 0 0 10px 0;
+        font-size: 0.9em;
+        opacity: 0.9;
+      }
+
+      .stat-card .number {
+        font-size: 2.5em;
+        font-weight: bold;
+      }
+
+      .legend {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+
+      .legend h3 {
+        color: #163683;
+        margin-top: 0;
+      }
+
+      .legend-item {
+        display: inline-block;
+        margin: 10px 20px 10px 0;
+      }
+
+      .legend-color {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+        vertical-align: middle;
+        border-radius: 3px;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        .container {
+          box-shadow: none;
+          padding: 20px;
+        }
+
+        .no-print {
+          display: none;
+        }
+      }
+
+      .print-button {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #163683;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+
+      .print-button:hover {
+        background: #1e4ba8;
+      }
+
+      .relationships {
+        background: #fff7ed;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+
+      .relationships h3 {
+        color: #92400e;
+        margin-top: 0;
+      }
+
+      .relationships ol {
+        color: #451a03;
+      }
+
+      .relationships li {
+        margin: 8px 0;
+        line-height: 1.6;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        border-top: 2px solid #e0e0e0;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="print-button no-print" onclick="window.print()">
+      🖨️ Print to PDF
+    </button>
+
+    <div class="container">
+      <h1>FASSET Career Portal</h1>
+      <div class="subtitle">Database Entity Relationship Diagram (ERD)</div>
+
+      <div class="info-box">
+        <h3>📊 Database Overview</h3>
+        <p>
+          This ERD represents the complete database schema for the FASSET Career
+          Portal API - a learner recruitment and management platform connecting
+          students with employers for skills development programmes in the
+          Finance and Accounting Services sector.
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <h4>TOTAL TABLES</h4>
+          <div class="number">22</div>
+        </div>
+        <div
+          class="stat-card"
+          style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+        >
+          <h4>USER-RELATED</h4>
+          <div class="number">10</div>
+        </div>
+        <div
+          class="stat-card"
+          style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+        >
+          <h4>PROGRAMME-RELATED</h4>
+          <div class="number">5</div>
+        </div>
+        <div
+          class="stat-card"
+          style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+        >
+          <h4>APPLICATION-RELATED</h4>
+          <div class="number">6</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <h3>🔑 Entity Relationship Legend</h3>
+        <div class="legend-item">
+          <span class="legend-color" style="background: #667eea"></span>
+          <strong>||--o|</strong> One-to-One (1:1)
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background: #f5576c"></span>
+          <strong>||--o{</strong> One-to-Many (1:N)
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background: #43e97b"></span>
+          <strong>}o--o{</strong> Many-to-Many (N:M)
+        </div>
+      </div>
+
+      <div class="mermaid">
+        erDiagram %% Core User Management User ||--o| StudentInformation : "has"
+        User ||--o| EmployerInformation : "has" User ||--o| Address : "has" User
+        ||--o| BasicEducation : "has" User ||--o{ TertiaryEducation : "has many"
+        User ||--o{ ProfessionalSkill : "has many" User ||--o{
+        CertificateAndTraning : "has many" User ||--o{ Document : "uploads" User
+        ||--o{ EmployerFilter : "creates" User ||--o{ Notification : "receives"
+        User ||--o{ Notification : "sends" %% Programme Management Programme
+        ||--o{ LearnerProgramme : "enrolls" Programme ||--o{ ProgrammeWindow :
+        "has windows" %% Programme Window Management User ||--o{ ProgrammeWindow
+        : "creates" ProgrammeWindow ||--o{ ProgrammeWindowDocument : "requires"
+        ProgrammeWindow ||--o{ LearnerApplication : "receives" ProgrammeWindow
+        ||--o{ ApplicationQuestion : "has" ProgrammeWindow ||--o{
+        ProgrammeWindowApproval : "tracked by" %% Learner Applications User
+        ||--o{ LearnerApplication : "applies" User ||--o{ LearnerApplication :
+        "reviews" LearnerApplication ||--o{ LearnerApplicationDocument :
+        "contains" LearnerApplication ||--o{ ApplicationComment : "has"
+        LearnerApplication ||--o{ ApplicationAnswer : "has" %% Application Q&A
+        ApplicationQuestion ||--o{ ApplicationAnswer : "answered by" %% Learner
+        Programme Enrollment User ||--o{ LearnerProgramme : "enrolled in" %%
+        Employer Approval User ||--o{ EmployerApproval : "employer" User ||--o{
+        EmployerApproval : "approver" %% Programme Window Approval User ||--o{
+        ProgrammeWindowApproval : "approves" User { UUID id PK TEXT firstName
+        TEXT lastName TEXT email TEXT password TEXT userType TEXT phoneNumber
+        TEXT gender TEXT title BOOLEAN isActive BOOLEAN isEmailConfirmed TEXT
+        verificationCode DATE verificationExpiry TEXT resetPasswordToken DATE
+        resetPasswordExpiry INTEGER profileProgress TEXT status DATE dateCreated
+        DATE dateUpdated } StudentInformation { UUID id PK UUID userId FK TEXT
+        rsaId TEXT identificationNumber TEXT passportNumber TEXT disbility TEXT
+        careerStatus TEXT mobileNumber TEXT race BOOLEAN completed TEXT status
+        DATE dateCreated DATE dateUpdated } EmployerInformation { UUID id PK
+        UUID userId FK TEXT companyName TEXT registrationNumber TEXT industry
+        TEXT companySize TEXT contactNumber TEXT website TEXT status DATE
+        dateCreated DATE dateUpdated } Address { UUID id PK UUID userId FK TEXT
+        country TEXT province TEXT city TEXT postalCode TEXT streetNumber TEXT
+        streetName TEXT suburb TEXT addressType BOOLEAN completed TEXT status
+        DATE dateCreated DATE dateUpdated } Programme { UUID id PK TEXT title
+        TEXT description TEXT duration TEXT status DATE dateCreated DATE
+        dateUpdated } ProgrammeWindow { UUID id PK UUID programmeId FK UUID
+        userId FK TEXT programmeWindowName TEXT description DATE openDate DATE
+        closeDate TEXT status DATE dateCreated DATE dateUpdated }
+        ProgrammeWindowApproval { UUID id PK UUID programmeWindowId FK UUID
+        userId FK TEXT approvalStatus TEXT comment DATE dateCreated DATE
+        dateUpdated } ApplicationQuestion { UUID id PK UUID programmeWindowId FK
+        TEXT questionText TEXT questionType JSONB options BOOLEAN isRequired
+        INTEGER order TEXT status DATE dateCreated DATE dateUpdated }
+        LearnerApplication { UUID id PK UUID programmeWindowId FK UUID learnerId
+        FK TEXT applicationStatus UUID reviewedBy FK DATE reviewedAt TEXT
+        reviewComments TEXT status DATE dateCreated DATE dateUpdated }
+        ApplicationAnswer { UUID id PK UUID learnerApplicationId FK UUID
+        applicationQuestionId FK TEXT answerText TEXT status DATE dateCreated
+        DATE dateUpdated } LearnerProgramme { UUID id PK UUID userId FK UUID
+        programmeId FK BOOLEAN completed TEXT status DATE dateCreated DATE
+        dateUpdated } EmployerApproval { UUID id PK UUID employerId FK UUID
+        approvedBy FK TEXT approvalStatus TEXT comment DATE approvedAt TEXT
+        status DATE dateCreated DATE dateUpdated } Notification { UUID id PK
+        UUID recipientId FK UUID senderId FK TEXT notificationType TEXT title
+        TEXT message UUID referenceId TEXT referenceType BOOLEAN isRead DATE
+        readAt TEXT actionUrl TEXT status DATE dateCreated DATE dateUpdated }
+      </div>
+
+      <div class="relationships">
+        <h3>🔄 Key Workflow Relationships</h3>
+        <ol>
+          <li>
+            <strong>User Registration Flow:</strong> User →
+            StudentInformation/EmployerInformation
+          </li>
+          <li>
+            <strong>Employer Approval:</strong> User (employer) →
+            EmployerApproval ← User (admin)
+          </li>
+          <li>
+            <strong>Programme Window Creation:</strong> User (employer) →
+            ProgrammeWindow → Programme
+          </li>
+          <li>
+            <strong>Window Approval:</strong> ProgrammeWindow →
+            ProgrammeWindowApproval ← User (admin)
+          </li>
+          <li>
+            <strong>Application Submission:</strong> User (student) →
+            LearnerApplication → ProgrammeWindow
+          </li>
+          <li>
+            <strong>Application Review:</strong> LearnerApplication →
+            ApplicationComment ← User (employer/admin)
+          </li>
+          <li>
+            <strong>Document Upload:</strong> LearnerApplication →
+            LearnerApplicationDocument
+          </li>
+          <li>
+            <strong>Question & Answers:</strong> ApplicationQuestion →
+            ApplicationAnswer ← LearnerApplication
+          </li>
+          <li>
+            <strong>Notifications:</strong> User (sender) → Notification → User
+            (recipient)
+          </li>
+          <li>
+            <strong>Programme Enrollment:</strong> User (student) →
+            LearnerProgramme → Programme
+          </li>
+        </ol>
+      </div>
+
+      <div class="info-box">
+        <h3>💡 Database Design Principles</h3>
+        <ul>
+          <li>
+            <strong>UUID Primary Keys:</strong> All tables use UUID for globally
+            unique identifiers
+          </li>
+          <li>
+            <strong>Soft Deletes:</strong> Records are marked inactive via
+            'status' field rather than physical deletion
+          </li>
+          <li>
+            <strong>Timestamps:</strong> All tables track creation and update
+            times (dateCreated, dateUpdated)
+          </li>
+          <li>
+            <strong>Referential Integrity:</strong> Foreign keys with CASCADE on
+            update, CASCADE/SET NULL on delete
+          </li>
+          <li>
+            <strong>Audit Trail:</strong> Approval workflows maintain complete
+            history of status changes
+          </li>
+          <li>
+            <strong>Flexibility:</strong> JSONB fields for dynamic data
+            (options, filterCriteria)
+          </li>
+        </ul>
+      </div>
+
+      <footer>
+        <p><strong>FASSET Career Portal API</strong></p>
+        <p>
+          Finance and Accounting Services Sector Education and Training
+          Authority
+        </p>
+        <p>Generated: December 5, 2025</p>
+      </footer>
+    </div>
+
+    <script>
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "default",
+        er: {
+          layoutDirection: "TB",
+          fontSize: 12,
+          useMaxWidth: true
+        }
+      });
+    </script>
+  </body>
+</html>
